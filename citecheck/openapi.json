@@ -1,0 +1,26 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "CiteCheck x402 Academic DOI & Citation Verification API",
+    "version": "1.0.0",
+    "description": "Deterministic academic DOI and citation hallucination verification backed by Crossref and OpenAlex over x402 v2 (USDC on Base Mainnet, eip155:8453)."
+  },
+  "servers": [
+    { "url": "https://vps.chuktaiwai.com" }
+  ],
+  "paths": {
+    "/x402-cite/api/v1/verify": {
+      "get": {
+        "summary": "Get x402 pricing and schema",
+        "responses": { "200": { "description": "Pricing and request schema JSON" } }
+      },
+      "post": {
+        "summary": "Verify up to 25 (0.05 USDC) or 100 (9.00 USDC) citations via x402 v2",
+        "responses": {
+          "200": { "description": "Verified citation report" },
+          "402": { "description": "Payment Required with PAYMENT-REQUIRED header (x402 v2)" }
+        }
+      }
+    }
+  }
+}
