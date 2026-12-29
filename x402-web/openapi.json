@@ -1,0 +1,80 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "CleanFetch & DNS-Recon x402 API",
+    "version": "1.0.0",
+    "description": "SSRF-safe Web-to-Markdown + structured page metadata extractor ($0.004 USDC) and live DNS/TLS/HTTP security headers reconnaissance ($0.002 USDC) over x402 v2 Base Mainnet USDC.",
+    "contact": {
+      "name": "Daniel Brooks",
+      "email": "danielbrooksphil@proton.me",
+      "url": "https://chuktaiwai.com/x402-web/"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://vps.chuktaiwai.com"
+    }
+  ],
+  "paths": {
+    "/x402-web/api/v1/extract": {
+      "post": {
+        "operationId": "extractWebMarkdownAndMetadata",
+        "summary": "Extract clean readable Markdown and structured metadata from any public web URL",
+        "description": "SSRF-protected web page fetcher and parser returning clean readable Markdown, title, meta description, OpenGraph tags, JSON-LD entities, canonical URL, word count, and optional outbound links ($0.004 USDC on Base Mainnet eip155:8453).",
+        "x-payment-info": {
+          "protocols": ["x402"],
+          "price": { "mode": "fixed", "currency": "USD", "amount": "0.004" }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["url"],
+                "properties": {
+                  "url": { "type": "string", "format": "uri", "description": "Public http:// or https:// URL to fetch and parse." },
+                  "include_links": { "type": "boolean", "default": true, "description": "Whether to return extracted outbound HTTP/HTTPS links." },
+                  "max_chars": { "type": "integer", "minimum": 200, "maximum": 100000, "default": 20000, "description": "Maximum characters of Markdown to return." }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Clean Markdown and structured metadata payload with PAYMENT-RESPONSE settlement header." },
+          "402": { "description": "Payment Required - x402 v2 exact EIP-3009 USDC challenge ($0.004 USDC on eip155:8453)." }
+        }
+      }
+    },
+    "/x402-web/api/v1/dns-recon": {
+      "post": {
+        "operationId": "inspectDomainDnsTlsHeaders",
+        "summary": "Inspect live DNS records, TLS certificate expiry, and HTTP security headers for a public domain",
+        "description": "Performs live public DNS lookups (A, AAAA, MX, NS, TXT, SPF, DMARC, CAA), inspects TLS certificate subject/issuer/SAN/days-to-expiry, and checks HTTP security headers including HSTS, CSP, X-Frame-Options, and Server ($0.002 USDC on Base Mainnet eip155:8453).",
+        "x-payment-info": {
+          "protocols": ["x402"],
+          "price": { "mode": "fixed", "currency": "USD", "amount": "0.002" }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["domain"],
+                "properties": {
+                  "domain": { "type": "string", "description": "Public domain hostname (e.g. example.com)." }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "DNS, TLS, and HTTP security header reconnaissance payload with PAYMENT-RESPONSE settlement header." },
+          "402": { "description": "Payment Required - x402 v2 exact EIP-3009 USDC challenge ($0.002 USDC on eip155:8453)." }
+        }
+      }
+    }
+  }
+}
