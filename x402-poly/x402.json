@@ -1,0 +1,52 @@
+{
+  "x402Version": 2,
+  "provider": {
+    "name": "ChukTaiWai.ltd / Daniel Brooks",
+    "website": "https://chuktaiwai.com/x402-poly/",
+    "contact": "danielbrooksphil@proton.me",
+    "llmsTxt": "https://vps.chuktaiwai.com/llms.txt",
+    "github": [
+      "https://github.com/chuktaiwai/citecheck-action",
+      "https://github.com/chuktaiwai/apify-doi-citation-verifier",
+      "https://github.com/chuktaiwai/apify-hk-gov-tender-monitor"
+    ]
+  },
+  "settlement": {
+    "scheme": "exact",
+    "network": "eip155:8453",
+    "networkName": "base-mainnet",
+    "chainId": 8453,
+    "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "symbol": "USDC",
+    "decimals": 6,
+    "payTo": "0xABA57240B494B510B1055e09e8D49e8E618fe1d9"
+  },
+  "services": [
+    {
+      "id": "poly-analytics-x402",
+      "name": "Poly-Analytics x402 Read-Only Polymarket Spread & Liquidity API",
+      "webUrl": "https://vps.chuktaiwai.com/x402-poly/",
+      "docsUrl": "https://vps.chuktaiwai.com/x402-poly/",
+      "endpoints": {
+        "health": "https://vps.chuktaiwai.com/x402-poly/health",
+        "freePreview": "https://vps.chuktaiwai.com/x402-poly/api/free-preview",
+        "spreads": "https://vps.chuktaiwai.com/x402-poly/api/v1/spreads"
+      },
+      "method": "POST",
+      "pricing": [
+        {
+          "tier": "free_preview_top3",
+          "limit": 3,
+          "amountUsdc": "0.00"
+        },
+        {
+          "tier": "x402_paid_top30_scan",
+          "limit": 30,
+          "amountUsdc": "0.02",
+          "baseUnits": "20000"
+        }
+      ],
+      "compliance": "100% read-only factual public market-structure data (HK Cap. 148 & Cap. 571 informational-data-only safe harbor)"
+    }
+  ]
+}
