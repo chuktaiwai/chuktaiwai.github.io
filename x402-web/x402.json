@@ -1,0 +1,45 @@
+{
+  "x402Version": 2,
+  "provider": {
+    "name": "ChukTaiWai.ltd / Daniel Brooks",
+    "website": "https://chuktaiwai.com/x402-web/",
+    "contact": "danielbrooksphil@proton.me",
+    "x402scan": "https://www.x402scan.com/server/833b10ef-6732-4312-9071-cd6a286f006c",
+    "discovery": "https://vps.chuktaiwai.com/.well-known/x402",
+    "mcp": "https://vps.chuktaiwai.com/mcp",
+    "github": [
+      "https://github.com/chuktaiwai/citecheck-poly-mcp"
+    ]
+  },
+  "settlement": {
+    "scheme": "exact",
+    "network": "eip155:8453",
+    "networkName": "base-mainnet",
+    "chainId": 8453,
+    "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "symbol": "USDC",
+    "decimals": 6,
+    "payTo": "0xABA57240B494B510B1055e09e8D49e8E618fe1d9",
+    "facilitator": "https://facilitator.payai.network"
+  },
+  "services": [
+    {
+      "id": "x402-web-extract",
+      "name": "CleanFetch Web-to-Markdown & Metadata Extractor",
+      "endpoint": "https://vps.chuktaiwai.com/x402-web/api/v1/extract",
+      "method": "POST",
+      "amountUsdc": "0.004",
+      "baseUnits": "4000",
+      "mcpTool": "web_extract_markdown"
+    },
+    {
+      "id": "x402-web-dns-recon",
+      "name": "Live DNS, TLS & HTTP Security Recon",
+      "endpoint": "https://vps.chuktaiwai.com/x402-web/api/v1/dns-recon",
+      "method": "POST",
+      "amountUsdc": "0.002",
+      "baseUnits": "2000",
+      "mcpTool": "dns_tls_recon"
+    }
+  ]
+}
