@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HK-Tenders — Hong Kong Government Tenders &amp; Open-Data Radar API</title>
+  <meta name="description" content="Live Hong Kong SAR Government tender notices, procurement datasets, and SHA-256 change diffs from DATA.GOV.HK via REST, RapidAPI, x402 Base USDC, and Streamable HTTP MCP.">
+  <link rel="canonical" href="https://chuktaiwai.com/hk-tenders/">
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 780px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #111; }
+    code, pre { background: #f4f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.92em; }
+    pre { padding: 14px; overflow-x: auto; }
+    a { color: #0b57d0; }
+    .card { border: 1px solid #ddd; border-radius: 8px; padding: 16px 20px; margin: 18px 0; }
+  </style>
+</head>
+<body>
+  <h1>HK-Tenders API</h1>
+  <p>Live Hong Kong SAR Government tender notices, procurement datasets, and SHA-256 change diffs aggregated from <strong>DATA.GOV.HK</strong> (English and Traditional Chinese). Available via direct REST, <strong>RapidAPI</strong> ($19/$49/mo), <strong>x402 v2</strong> (Base Mainnet USDC, <code>eip155:8453</code>), and Streamable HTTP <strong>MCP</strong>.</p>
+  <div class="card">
+    <h2>Live Endpoints &amp; Access</h2>
+    <ul>
+      <li><strong>Interactive Dashboard &amp; Live API:</strong> <a href="https://vps.chuktaiwai.com/hk-tenders/">https://vps.chuktaiwai.com/hk-tenders/</a></li>
+      <li><strong>Free JSON Feed (15 latest notices):</strong> <code>GET https://vps.chuktaiwai.com/hk-tenders/api/feed?lang=en&amp;limit=15</code></li>
+      <li><strong>Change Diffs &amp; RSS:</strong> <code>GET https://vps.chuktaiwai.com/hk-tenders/api/diffs</code> &amp; <code>/api/rss</code></li>
+      <li><strong>RapidAPI Hub ($0 / $19 / $49/mo):</strong> <a href="https://rapidapi.com/chuktaiwai/api/hk-government-tenders-procurement-monitor">https://rapidapi.com/chuktaiwai/api/hk-government-tenders-procurement-monitor</a></li>
+      <li><strong>Remote MCP Endpoint:</strong> <code>https://vps.chuktaiwai.com/mcp</code> (tool: <code>get_hk_gov_tenders</code>)</li>
+      <li><strong>OpenAPI 3.1 Spec:</strong> <a href="https://chuktaiwai.com/hk-tenders/openapi.json">https://chuktaiwai.com/hk-tenders/openapi.json</a></li>
+      <li><strong>x402 Discovery Manifest:</strong> <a href="https://chuktaiwai.com/hk-tenders/x402.json">https://chuktaiwai.com/hk-tenders/x402.json</a></li>
+      <li><strong>Apify Actor Source:</strong> <a href="https://github.com/chuktaiwai/apify-hk-gov-tender-monitor">https://github.com/chuktaiwai/apify-hk-gov-tender-monitor</a></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>Pricing</h2>
+    <ul>
+      <li><strong>Free Tier:</strong> 15 latest EN/TC tender notices via <code>/api/feed</code> or MCP</li>
+      <li><strong>RapidAPI Plans:</strong> Pro $19.00/mo &amp; Ultra $49.00/mo</li>
+      <li><strong>x402 Direct (Base Mainnet USDC):</strong> $0.05 USDC per call (<code>50000</code> base units) or $29.00 USDC/mo Pro</li>
+    </ul>
+  </div>
+  <h2>Quick Example</h2>
+  <pre>curl -s "https://vps.chuktaiwai.com/hk-tenders/api/feed?lang=en&amp;limit=5"</pre>
+  <p><small>Data Source: DATA.GOV.HK (Government of the Hong Kong Special Administrative Region). Also see <a href="https://chuktaiwai.com/citecheck/">CiteCheck x402</a> and <a href="https://chuktaiwai.com/x402-poly/">Poly-Analytics x402</a>.</small></p>
+</body>
+</html>
