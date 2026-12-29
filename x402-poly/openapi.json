@@ -1,0 +1,56 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Poly-Analytics x402 \u2014 Read-Only Polymarket Spread & Liquidity API",
+    "version": "1.0.0",
+    "description": "100% read-only factual Polymarket public market-structure, bid/ask spread, and CLOB orderbook liquidity analytics over x402 v2 (USDC on Base Mainnet, eip155:8453), RapidAPI ($19/$49/mo), and Streamable HTTP MCP. Informational-data-only safe harbor (HK Cap. 148 & Cap. 571)."
+  },
+  "servers": [
+    {
+      "url": "https://vps.chuktaiwai.com"
+    }
+  ],
+  "paths": {
+    "/x402-poly/health": {
+      "get": {
+        "summary": "Service health and cache metadata",
+        "responses": {
+          "200": {
+            "description": "Service health JSON"
+          }
+        }
+      }
+    },
+    "/x402-poly/api/free-preview": {
+      "get": {
+        "summary": "Free top-3 Polymarket spread and liquidity JSON preview (60s cache)",
+        "responses": {
+          "200": {
+            "description": "Top-3 public market-structure preview JSON"
+          }
+        }
+      }
+    },
+    "/x402-poly/api/v1/spreads": {
+      "get": {
+        "summary": "Get x402 v2 pricing and payment schema",
+        "responses": {
+          "200": {
+            "description": "x402 v2 pricing and discovery JSON"
+          }
+        }
+      },
+      "post": {
+        "summary": "Run full top-30 spread & CLOB liquidity scan via x402 v2 ($0.02 USDC)",
+        "responses": {
+          "200": {
+            "description": "Top-30 spread and orderbook liquidity analytics JSON"
+          },
+          "402": {
+            "description": "Payment Required with PAYMENT-REQUIRED header (x402 v2)"
+          }
+        }
+      }
+    }
+  }
+}
