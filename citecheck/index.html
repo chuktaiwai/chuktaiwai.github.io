@@ -3,24 +3,128 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CiteCheck x402 — Deterministic Academic DOI &amp; Citation Verification API</title>
-  <meta name="description" content="Deterministic academic DOI and citation hallucination verification API backed by Crossref and OpenAlex over x402 v2 (USDC on Base Mainnet).">
+  <title>CiteCheck x402: Deterministic Academic DOI &amp; Citation Verification API</title>
+  <meta name="description" content="Deterministic academic DOI and citation hallucination verification API backed by Crossref and OpenAlex via RapidAPI ($9/$29/mo), x402 v2 Base USDC ($0.05/call), and custom per-issue invoice ($29/issue).">
+  <link rel="canonical" href="https://chuktaiwai.com/citecheck/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "CiteCheck Academic DOI & Citation Verifier",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web, REST API, MCP, GitHub Actions",
+        "url": "https://chuktaiwai.com/citecheck/",
+        "description": "Deterministic academic DOI and citation hallucination verification API backed by Crossref and OpenAlex. Pay instantly via RapidAPI Hub, x402 Base Mainnet USDC, or per-issue invoice.",
+        "provider": {
+          "@type": "Organization",
+          "name": "ChukTaiWai.ltd",
+          "url": "https://chuktaiwai.com/",
+          "email": "danielbrooksphil@proton.me"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "RapidAPI Basic (Free Tier)",
+            "price": "0",
+            "priceCurrency": "USD",
+            "url": "https://rapidapi.com/chuktaiwai/api/citecheck-academic-doi-verifier"
+          },
+          {
+            "@type": "Offer",
+            "name": "RapidAPI Pro Monthly (Credit Card)",
+            "price": "9.00",
+            "priceCurrency": "USD",
+            "url": "https://rapidapi.com/chuktaiwai/api/citecheck-academic-doi-verifier"
+          },
+          {
+            "@type": "Offer",
+            "name": "RapidAPI Ultra Monthly (Credit Card)",
+            "price": "29.00",
+            "priceCurrency": "USD",
+            "url": "https://rapidapi.com/chuktaiwai/api/citecheck-academic-doi-verifier"
+          },
+          {
+            "@type": "Offer",
+            "name": "x402 Autonomous Agent Pay-Per-Call (Base USDC)",
+            "price": "0.05",
+            "priceCurrency": "USD",
+            "url": "https://vps.chuktaiwai.com/x402-cite/api/v1/verify"
+          },
+          {
+            "@type": "Offer",
+            "name": "Custom Per-Issue Journal / Manuscript Audit (FPS / Wise / Card)",
+            "price": "29.00",
+            "priceCurrency": "USD",
+            "url": "mailto:danielbrooksphil@proton.me?subject=CiteCheck%20Per-Issue%20Audit%20(%2429%2Fissue)"
+          }
+        ]
+      },
+      {
+        "@type": "WebAPI",
+        "name": "CiteCheck Verification API",
+        "documentation": "https://vps.chuktaiwai.com/citecheck/pricing",
+        "termsOfService": "https://vps.chuktaiwai.com/citecheck/terms",
+        "url": "https://vps.chuktaiwai.com/x402-cite/api/v1/verify",
+        "provider": {
+          "@type": "Organization",
+          "name": "ChukTaiWai.ltd",
+          "url": "https://chuktaiwai.com/"
+        }
+      }
+    ]
+  }
+  </script>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 780px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #111; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 820px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #111; }
     code, pre { background: #f4f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.92em; }
     pre { padding: 14px; overflow-x: auto; }
     a { color: #0b57d0; }
     .card { border: 1px solid #ddd; border-radius: 8px; padding: 16px 20px; margin: 18px 0; }
+    .cta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 18px 0; }
+    .cta-box { border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px; background: #f8fafc; display: flex; flex-direction: column; justify-content: space-between; }
+    .cta-box h3 { margin: 0 0 8px 0; font-size: 1.02rem; }
+    .btn { display: inline-block; margin-top: 10px; padding: 9px 14px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.92rem; text-align: center; }
+    .btn-primary { background: #0b57d0; color: #fff; }
+    .btn-secondary { background: #111827; color: #fff; }
+    .btn-outline { border: 1px solid #0b57d0; color: #0b57d0; background: #fff; }
   </style>
 </head>
 <body>
   <h1>CiteCheck x402</h1>
-  <p>Deterministic academic DOI and citation hallucination verification API backed by Crossref and OpenAlex, payable per call via <strong>x402 v2</strong> (USDC on Base Mainnet, <code>eip155:8453</code>). No account or API key required.</p>
+  <p>Deterministic academic DOI and citation hallucination verification API backed by Crossref and OpenAlex. Verify references instantly via <strong>RapidAPI</strong> ($9/$29/mo card), <strong>x402 v2</strong> ($0.05 Base Mainnet USDC per call, <code>eip155:8453</code>), or custom per-issue invoice ($29/issue).</p>
+
+  <div class="cta-grid">
+    <div class="cta-box">
+      <div>
+        <h3>1. Pay with Credit Card (Instant)</h3>
+        <p>Subscribe on RapidAPI Hub with instant API key provisioning. Free tier + <strong>$9/mo Pro</strong> &amp; <strong>$29/mo Ultra</strong>.</p>
+      </div>
+      <a class="btn btn-primary" href="https://rapidapi.com/chuktaiwai/api/citecheck-academic-doi-verifier" target="_blank" rel="noopener">Subscribe on RapidAPI ($9/$29)</a>
+    </div>
+    <div class="cta-box">
+      <div>
+        <h3>2. Autonomous Agent (x402 Base USDC)</h3>
+        <p>Pay per call with Base Mainnet USDC (<strong>$0.05/call</strong> up to 25 citations, <strong>$9/batch</strong> up to 100). Zero account required.</p>
+      </div>
+      <a class="btn btn-secondary" href="#x402-curl">Copy x402 curl Snippet</a>
+    </div>
+    <div class="cta-box">
+      <div>
+        <h3>3. Custom Bulk / Per-Issue Invoice</h3>
+        <p>Full journal issue or thesis citation audit at <strong>$29/issue</strong>. Pay via FPS, Wise, or Card with formal receipt.</p>
+      </div>
+      <a class="btn btn-outline" href="mailto:danielbrooksphil@proton.me?subject=CiteCheck%20Per-Issue%20Audit%20(%2429%2Fissue)&amp;body=Hi%20Daniel%2C%0A%0AI%20would%20like%20to%20request%20a%20CiteCheck%20per-issue%20or%20bulk%20citation%20audit%20(%2429%2Fissue).%0A%0AManuscript%20%2F%20Issue%20details%3A%20%0APreferred%20payment%20method%20(FPS%20%2F%20Wise%20%2F%20Card)%3A%20">Request $29/Issue Invoice</a>
+    </div>
+  </div>
+
   <div class="card">
-    <h2>Live Endpoints</h2>
+    <h2>Live Endpoints &amp; Integrations</h2>
     <ul>
+      <li><strong>RapidAPI Hub ($0 / $9 / $29/mo):</strong> <a href="https://rapidapi.com/chuktaiwai/api/citecheck-academic-doi-verifier">https://rapidapi.com/chuktaiwai/api/citecheck-academic-doi-verifier</a></li>
       <li><strong>x402 Verification API:</strong> <code>POST https://vps.chuktaiwai.com/x402-cite/api/v1/verify</code> (<code>GET</code> returns pricing and schema JSON; <code>POST</code> returns HTTP 402 with <code>PAYMENT-REQUIRED</code> header)</li>
-      <li><strong>Interactive Web UI &amp; Free Trial:</strong> <a href="https://vps.chuktaiwai.com/citecheck/">https://vps.chuktaiwai.com/citecheck/</a></li>
+      <li><strong>Interactive Web UI &amp; Free Trial:</strong> <a href="https://vps.chuktaiwai.com/citecheck/">https://vps.chuktaiwai.com/citecheck/</a> (<a href="https://vps.chuktaiwai.com/citecheck/pricing">Pricing Page</a>)</li>
       <li><strong>x402 Discovery Manifest:</strong> <a href="https://vps.chuktaiwai.com/.well-known/x402.json">https://vps.chuktaiwai.com/.well-known/x402.json</a></li>
       <li><strong>Agent Instructions (llms.txt):</strong> <a href="https://vps.chuktaiwai.com/llms.txt">https://vps.chuktaiwai.com/llms.txt</a></li>
       <li><strong>GitHub Action:</strong> <a href="https://github.com/chuktaiwai/citecheck-action">https://github.com/chuktaiwai/citecheck-action</a></li>
@@ -28,17 +132,21 @@
       <li><strong>Glama MCP Connector (Grade A):</strong> <a href="https://glama.ai/mcp/connectors/io.github.chuktaiwai/citecheck-poly-mcp">https://glama.ai/mcp/connectors/io.github.chuktaiwai/citecheck-poly-mcp</a></li>
     </ul>
   </div>
+
   <div class="card">
-    <h2>Pricing (Base Mainnet USDC)</h2>
+    <h2>Pricing Summary</h2>
     <ul>
-      <li><strong>Standard Call (1-25 citations):</strong> $0.05 USDC (<code>50000</code> base units)</li>
-      <li><strong>Pro Batch (up to 100 citations):</strong> $9.00 USDC (<code>9000000</code> base units)</li>
-      <li><strong>Glama MCP Connector (Grade A):</strong> <a href="https://glama.ai/mcp/connectors/io.github.chuktaiwai/citecheck-poly-mcp">https://glama.ai/mcp/connectors/io.github.chuktaiwai/citecheck-poly-mcp</a></li>
+      <li><strong>Free Web / RapidAPI Basic:</strong> $0 (up to 3 citations per web check)</li>
+      <li><strong>RapidAPI Card Plans:</strong> Pro $9.00/mo &amp; Ultra $29.00/mo</li>
+      <li><strong>x402 Base Mainnet USDC:</strong> $0.05 USDC per call (1-25 citations, <code>50000</code> base units) or $9.00 USDC Pro Batch (up to 100 citations, <code>9000000</code> base units)</li>
+      <li><strong>Custom Bulk / Per-Issue Invoice:</strong> $29.00/issue via FPS, Wise, or Card (<a href="mailto:danielbrooksphil@proton.me?subject=CiteCheck%20Per-Issue%20Audit%20(%2429%2Fissue)">danielbrooksphil@proton.me</a>)</li>
     </ul>
   </div>
-  <h2>Quick Verification Example</h2>
+
+  <h2 id="x402-curl">Autonomous Agent x402 Quickstart</h2>
   <pre>curl -i -X POST https://vps.chuktaiwai.com/x402-cite/api/v1/verify \
   -H "Content-Type: application/json" \
-  -d '{"dois":["10.1038/nature12373"]}'</pre>
+  -d '{"citations":["10.1038/nature12373","10.9999/fake.2026"]}'</pre>
+  <p><small>Also see <a href="https://chuktaiwai.com/hk-tenders/">HK-Tenders API</a> and <a href="https://chuktaiwai.com/x402-poly/">Poly-Analytics x402</a>.</small></p>
 </body>
 </html>
