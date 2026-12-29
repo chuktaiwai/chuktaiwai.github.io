@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CleanFetch &amp; DNS-Recon x402 API: Web-to-Markdown ($0.004) &amp; DNS/TLS Recon ($0.002)</title>
+  <meta name="description" content="SSRF-safe Web-to-Markdown + structured metadata extractor ($0.004 Base USDC) and live DNS, TLS certificate, and HTTP security header recon ($0.002 Base USDC) via x402 v2 and Streamable HTTP MCP.">
+  <link rel="canonical" href="https://chuktaiwai.com/x402-web/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "CleanFetch & DNS-Recon x402 v2 Agent Utilities",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web, REST API, MCP",
+        "url": "https://chuktaiwai.com/x402-web/",
+        "description": "Zero-API-key, SSRF-hardened Web-to-Markdown + metadata extractor ($0.004 USDC) and live DNS/TLS/HTTP security header reconnaissance ($0.002 USDC) over x402 v2 Base Mainnet USDC (eip155:8453) and Streamable HTTP MCP.",
+        "provider": {
+          "@type": "Organization",
+          "name": "ChukTaiWai.ltd",
+          "url": "https://chuktaiwai.com/",
+          "email": "danielbrooksphil@proton.me"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Web-to-Markdown & Metadata Extractor (x402 Base USDC)",
+            "price": "0.004",
+            "priceCurrency": "USD",
+            "url": "https://vps.chuktaiwai.com/x402-web/api/v1/extract"
+          },
+          {
+            "@type": "Offer",
+            "name": "Live DNS, TLS & HTTP Security Recon (x402 Base USDC)",
+            "price": "0.002",
+            "priceCurrency": "USD",
+            "url": "https://vps.chuktaiwai.com/x402-web/api/v1/dns-recon"
+          }
+        ]
+      },
+      {
+        "@type": "WebAPI",
+        "name": "CleanFetch & DNS-Recon x402 API",
+        "documentation": "https://chuktaiwai.com/x402-web/openapi.json",
+        "url": "https://vps.chuktaiwai.com/x402-web/",
+        "provider": {
+          "@type": "Organization",
+          "name": "ChukTaiWai.ltd",
+          "url": "https://chuktaiwai.com/"
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 820px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #111; }
+    code, pre { background: #f4f4f6; padding: 2px 6px; border-radius: 4px; font-size: 0.92em; }
+    pre { padding: 14px; overflow-x: auto; }
+    a { color: #0b57d0; }
+    .card { border: 1px solid #ddd; border-radius: 8px; padding: 16px 20px; margin: 18px 0; }
+    .cta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 18px 0; }
+    .cta-box { border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px; background: #f8fafc; display: flex; flex-direction: column; justify-content: space-between; }
+    .cta-box h3 { margin: 0 0 8px 0; font-size: 1.02rem; }
+    .badge-row { margin: 12px 0 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; text-decoration: none; border: 1px solid #cbd5e1; background: #f8fafc; color: #111827; }
+    .btn { display: inline-block; margin-top: 10px; padding: 9px 14px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.92rem; text-align: center; }
+    .btn-primary { background: #0b57d0; color: #fff; }
+    .btn-secondary { background: #111827; color: #fff; }
+  </style>
+</head>
+<body>
+  <h1>CleanFetch &amp; DNS-Recon x402 API</h1>
+  <p>Zero-API-key, SSRF-hardened web extraction and domain reconnaissance endpoints built for autonomous AI agents over <strong>x402 v2</strong> (exact EIP-3009 USDC on Base Mainnet, <code>eip155:8453</code>) and <strong>Streamable HTTP MCP</strong>.</p>
+
+  <div class="badge-row">
+    <a class="badge" href="https://www.x402scan.com/server/833b10ef-6732-4312-9071-cd6a286f006c" target="_blank" rel="noopener">x402scan Verified Server (5/5 Live Endpoints)</a>
+    <a class="badge" href="https://vps.chuktaiwai.com/.well-known/x402">/.well-known/x402 Discovery</a>
+    <a class="badge" href="https://glama.ai/mcp/connectors/io.github.chuktaiwai/citecheck-poly-mcp" target="_blank" rel="noopener">Glama MCP Connector</a>
+  </div>
+
+  <div class="cta-grid">
+    <div class="cta-box">
+      <div>
+        <h3>1. Web-to-Markdown &amp; Metadata ($0.004 USDC)</h3>
+        <p><code>POST /x402-web/api/v1/extract</code> &mdash; Returns clean Markdown, title, meta description, OpenGraph, Twitter tags, JSON-LD, canonical URL, word count, and outbound links with DNS-pinned SSRF protection.</p>
+      </div>
+      <a class="btn btn-primary" href="#x402-curl">Copy Extract curl</a>
+    </div>
+    <div class="cta-box">
+      <div>
+        <h3>2. Live DNS, TLS &amp; Security Recon ($0.002 USDC)</h3>
+        <p><code>POST /x402-web/api/v1/dns-recon</code> &mdash; Returns live DNS (A, AAAA, MX, NS, TXT, SPF, DMARC, CAA), TLS certificate issuer/SAN/days-to-expiry, and HTTP security headers (HSTS, CSP, X-Frame-Options).</p>
+      </div>
+      <a class="btn btn-secondary" href="#x402-curl">Copy DNS-Recon curl</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Live Endpoints &amp; Discovery</h2>
+    <ul>
+      <li><strong>x402scan Registry Page:</strong> <a href="https://www.x402scan.com/server/833b10ef-6732-4312-9071-cd6a286f006c">https://www.x402scan.com/server/833b10ef-6732-4312-9071-cd6a286f006c</a></li>
+      <li><strong>Web-to-Markdown Endpoint ($0.004 USDC):</strong> <code>POST https://vps.chuktaiwai.com/x402-web/api/v1/extract</code> (<code>4000</code> base units)</li>
+      <li><strong>DNS &amp; TLS Recon Endpoint ($0.002 USDC):</strong> <code>POST https://vps.chuktaiwai.com/x402-web/api/v1/dns-recon</code> (<code>2000</code> base units)</li>
+      <li><strong>Live Service Docs &amp; Health:</strong> <a href="https://vps.chuktaiwai.com/x402-web/">https://vps.chuktaiwai.com/x402-web/</a> (<a href="https://vps.chuktaiwai.com/x402-web/health">Health</a>)</li>
+      <li><strong>Remote MCP Server (v1.2.0):</strong> <code>https://vps.chuktaiwai.com/mcp</code> (tools: <code>web_extract_markdown</code>, <code>dns_tls_recon</code>, <code>verify_academic_doi</code>, <code>get_hk_gov_tenders</code>, <code>hk_gov_tenders_query</code>, <code>get_polymarket_spreads</code>)</li>
+      <li><strong>Open-Source MCP Repo:</strong> <a href="https://github.com/chuktaiwai/citecheck-poly-mcp">https://github.com/chuktaiwai/citecheck-poly-mcp</a></li>
+      <li><strong>Global x402 Discovery (5/5 Endpoints):</strong> <a href="https://vps.chuktaiwai.com/.well-known/x402">https://vps.chuktaiwai.com/.well-known/x402</a></li>
+      <li><strong>OpenAPI 3.1 Spec:</strong> <a href="https://chuktaiwai.com/x402-web/openapi.json">https://chuktaiwai.com/x402-web/openapi.json</a> | <strong>x402 Manifest:</strong> <a href="https://chuktaiwai.com/x402-web/x402.json">https://chuktaiwai.com/x402-web/x402.json</a></li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>x402 v2 Settlement Parameters</h2>
+    <ul>
+      <li><strong>Scheme &amp; Network:</strong> <code>exact</code> (EIP-3009) on Base Mainnet (<code>eip155:8453</code>)</li>
+      <li><strong>Asset:</strong> USDC (<code>0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913</code>, 6 decimals)</li>
+      <li><strong>Payee Wallet:</strong> <code>0xABA57240B494B510B1055e09e8D49e8E618fe1d9</code></li>
+      <li><strong>Facilitator:</strong> <code>https://facilitator.payai.network</code> (<code>PAYMENT-SIGNATURE</code> / <code>X-PAYMENT</code>, plus single-use <code>X-Payment-Tx</code> fallback)</li>
+    </ul>
+  </div>
+
+  <h2 id="x402-curl">Autonomous Agent curl Examples</h2>
+  <pre># 1. Web-to-Markdown &amp; metadata extraction ($0.004 Base USDC -> returns HTTP 402 + PAYMENT-REQUIRED)
+curl -i -X POST "https://vps.chuktaiwai.com/x402-web/api/v1/extract" \
+  -H "Content-Type: application/json" \
+  -d '{"url":"https://example.com","include_links":true,"max_chars":20000}'
+
+# 2. Live DNS, TLS certificate &amp; HTTP security header recon ($0.002 Base USDC -> returns HTTP 402 + PAYMENT-REQUIRED)
+curl -i -X POST "https://vps.chuktaiwai.com/x402-web/api/v1/dns-recon" \
+  -H "Content-Type: application/json" \
+  -d '{"domain":"example.com"}'</pre>
+
+  <p><small>All 5 live x402 v2 endpoints on this server: <a href="https://chuktaiwai.com/x402-web/">CleanFetch &amp; DNS-Recon ($0.004 / $0.002)</a>, <a href="https://chuktaiwai.com/citecheck/">CiteCheck DOI Verifier ($0.05)</a>, <a href="https://chuktaiwai.com/hk-tenders/">HK-Tenders ($0.02)</a>, and <a href="https://chuktaiwai.com/x402-poly/">Poly-Analytics ($0.02)</a>.</small></p>
+</body>
+</html>
